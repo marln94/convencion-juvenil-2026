@@ -11,7 +11,7 @@ registrados y con QR disponible.
 
 ### Requirement: Registro online de participante
 
-El sistema SHALL permitir registrar a un participante a través de la API con `estadoPago = pendiente` cuando recibe un payload con `tipoRegistro = online`, **nombre, contacto opcional, correo opcional, localidad, region, edad, diasAsistencia, rol** y una referencia al comprobante de pago cargado. La `edad` SHALL ser un entero dentro del rango permitido para el `rol` enviado: 15 a 30 años para `joven`, y 15 a 99 años para `encargado` y `nexo`. Los límites y el criterio por rol SHALL ser los mismos que aplican los formularios, con fuente única en `@convencion/shared-types`. Al completar el registro, el sistema SHALL generar un `participantId` único y devolverlo junto con el código QR del participante. **Cualquier edad fuera del rango permitido SHALL rechazarse con 400 y el mensaje `Edad no permitida`.**
+El sistema SHALL permitir registrar a un participante a través de la API con `estadoPago = pendiente` cuando recibe un payload con `tipoRegistro = online`, **nombre, contacto opcional, correo opcional, localidad, region, edad, diasAsistencia, rol** y una referencia al comprobante de pago cargado. La `edad` SHALL ser un entero dentro del rango permitido para el `rol` enviado: 14 a 30 años para `joven`, y 14 a 99 años para `encargado` y `nexo`. Los límites y el criterio por rol SHALL ser los mismos que aplican los formularios, con fuente única en `@convencion/shared-types`. Al completar el registro, el sistema SHALL generar un `participantId` único y devolverlo junto con el código QR del participante. **Cualquier edad fuera del rango permitido SHALL rechazarse con 400 y el mensaje `Edad no permitida`.**
 
 #### Scenario: Registro online exitoso
 - **WHEN** se envía un registro con `tipoRegistro = online`, nombre y apellido (sin números), **contacto opcional (teléfono `8877-9955`)**, correo opcional válido, **localidad no vacía, region en `'1'`–`'13'`, edad entera dentro del rango del rol, diasAsistencia array con ≥1 valor de `{jueves-24, viernes-25, sabado-26, domingo-27}`, rol en `{joven, encargado, nexo}`**, y `comprobante.s3Key` válido
@@ -36,8 +36,12 @@ El sistema SHALL permitir registrar a un participante a través de la API con `e
 - **WHEN** se envía un registro con `edad` = 0 o negativa
 - **THEN** el sistema rechaza la solicitud con un error 400 indicando `Edad no permitida`
 
+#### Scenario: Registro online con edad mínima aceptada
+- **WHEN** se envía un registro con `edad` = 14 para cualquier rol, con el resto de campos válidos
+- **THEN** el sistema acepta la solicitud y registra al participante
+
 #### Scenario: Registro online con edad por debajo del mínimo
-- **WHEN** se envía un registro con `edad` = 14
+- **WHEN** se envía un registro con `edad` = 13
 - **THEN** el sistema rechaza la solicitud con un error 400 indicando `Edad no permitida`
 
 #### Scenario: Registro online con edad mayor a 99

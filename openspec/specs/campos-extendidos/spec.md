@@ -37,7 +37,7 @@ El sistema SHALL solicitar la región del participante mediante un selector (sel
 
 ### Requirement: Captura de edad
 
-El sistema SHALL solicitar la edad del participante como número entero obligatorio en ambos formularios, para cualquier rol, y SHALL rechazar todo valor que no sea un entero entre 15 y 99 años. El campo SHALL tener un rango por rol: para `joven` el rango aceptable es de 15 a 30 años, y para `encargado` y `nexo` es de 15 a 99 años. El backend SHALL aplicar exactamente el mismo rango por rol que los formularios, de modo que ninguna edad rechazada en el cliente pueda llegar a persistirse. El mensaje de error para cualquier edad fuera del rango permitido de su rol SHALL ser `Edad no permitida`; la edad vacía SHALL reportarse por separado como `La edad es obligatoria`.
+El sistema SHALL solicitar la edad del participante como número entero obligatorio en ambos formularios, para cualquier rol, y SHALL rechazar todo valor que no sea un entero entre 14 y 99 años. El campo SHALL tener un rango por rol: para `joven` el rango aceptable es de 14 a 30 años, y para `encargado` y `nexo` es de 14 a 99 años. El backend SHALL aplicar exactamente el mismo rango por rol que los formularios, de modo que ninguna edad rechazada en el cliente pueda llegar a persistirse. El mensaje de error para cualquier edad fuera del rango permitido de su rol SHALL ser `Edad no permitida`; la edad vacía SHALL reportarse por separado como `La edad es obligatoria`.
 
 #### Scenario: Edad válida
 - **WHEN** el usuario ingresa un número entero dentro del rango permitido de su rol
@@ -51,8 +51,12 @@ El sistema SHALL solicitar la edad del participante como número entero obligato
 - **WHEN** el usuario ingresa 0 o un número negativo
 - **THEN** el sistema muestra `Edad no permitida`
 
+#### Scenario: Edad en el mínimo aceptado
+- **WHEN** el usuario ingresa 14 años, para cualquier rol
+- **THEN** el sistema acepta el valor
+
 #### Scenario: Edad por debajo del mínimo
-- **WHEN** el usuario ingresa un número entero menor a 15
+- **WHEN** el usuario ingresa un número entero menor a 14
 - **THEN** el sistema muestra `Edad no permitida` y no permite continuar
 
 #### Scenario: Edad por encima del máximo
@@ -127,18 +131,18 @@ El sistema SHALL persistir los cinco nuevos campos (`localidad`, `region`, `edad
 - **THEN** el participante guardado incluye `localidad`, `region`, `edad`, `diasAsistencia` y `rol` con los valores enviados
 ### Requirement: Banda de edad permitida para jóvenes
 
-Cuando el rol seleccionado es `joven`, el sistema SHALL presentar la edad con una banda de 15 a 30 años visible en el control, y esa banda SHALL ser un límite de aceptación, no una sugerencia: el sistema SHALL impedir avanzar y SHALL rechazar el envío cuando el valor capturado quede fuera de ella. Cuando el rol NO es `joven`, el sistema SHALL mostrar la banda de 15 a 99 años, el rango completo de ese rol. El sistema SHALL NOT omitir el control deslizante para roles que no son `joven`.
+Cuando el rol seleccionado es `joven`, el sistema SHALL presentar la edad con una banda de 14 a 30 años visible en el control, y esa banda SHALL ser un límite de aceptación, no una sugerencia: el sistema SHALL impedir avanzar y SHALL rechazar el envío cuando el valor capturado quede fuera de ella. Cuando el rol NO es `joven`, el sistema SHALL mostrar la banda de 14 a 99 años, el rango completo de ese rol. El sistema SHALL NOT omitir el control deslizante para roles que no son `joven`.
 
 #### Scenario: Banda visible para jóvenes
 - **WHEN** el rol seleccionado es `joven`
-- **THEN** el sistema muestra el control de edad con la banda de 15 a 30 años marcada como zona permitida
+- **THEN** el sistema muestra el control de edad con la banda de 14 a 30 años marcada como zona permitida
 
 #### Scenario: Banda visible para otros roles
 - **WHEN** el rol seleccionado es `encargado` o `nexo`
-- **THEN** el sistema muestra el control de edad con la banda de 15 a 99 años, que abarca el track completo
+- **THEN** el sistema muestra el control de edad con la banda de 14 a 99 años, que abarca el track completo
 
 #### Scenario: Error bloqueante al salir de la banda
-- **WHEN** el rol es `joven` y la edad capturada es menor a 15 o mayor a 30
+- **WHEN** el rol es `joven` y la edad capturada es menor a 14 o mayor a 30
 - **THEN** el sistema muestra `Edad no permitida` y no permite avanzar de paso
 
 #### Scenario: La banda bloquea el envío
@@ -151,4 +155,4 @@ Cuando el rol seleccionado es `joven`, el sistema SHALL presentar la edad con un
 
 #### Scenario: La banda cambia al cambiar de rol
 - **WHEN** el usuario pasa de `joven` a `encargado` y luego vuelve a `joven`
-- **THEN** el valor de edad capturado se conserva y la banda vuelve al rango de 15 a 30 años
+- **THEN** el valor de edad capturado se conserva y la banda vuelve al rango de 14 a 30 años

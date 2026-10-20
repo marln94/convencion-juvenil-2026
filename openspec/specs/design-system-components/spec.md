@@ -134,7 +134,7 @@ The system SHALL provide an EdadField component that captures an integer age thr
 
 #### Scenario: Slider spans the full hard domain, not the role range
 - **WHEN** the slider renders
-- **THEN** its minimum and maximum equal the component's minimum and maximum bounds, 15 and 99 by default, so its thumb always represents the current value and can point outside the permitted band instead of clamping to it
+- **THEN** its minimum and maximum equal the component's minimum and maximum bounds, 14 and 99 by default, so its thumb always represents the current value and can point outside the permitted band instead of clamping to it
 
 #### Scenario: Permitted band is marked on the track
 - **WHEN** the slider renders with a permitted range

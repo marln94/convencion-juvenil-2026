@@ -275,9 +275,17 @@ describe('validaciones de datos', () => {
   })
 
   it('rechaza edad por debajo del mínimo', async () => {
-    const res = await post('/inscripciones', { ...onlineValido, edad: 14 })
+    const res = await post('/inscripciones', { ...onlineValido, edad: 13 })
     expect(res.status).toBe(400)
     expect(await res.json()).toEqual({ message: 'Edad no permitida' })
+  })
+
+  it('acepta joven en el borde inferior de la banda', async () => {
+    const res = await post('/inscripciones', { ...onlineValido, rol: 'joven', edad: 14 })
+    expect(res.status).toBe(201)
+    expect(crearParticipanteMock).toHaveBeenCalledWith(
+      expect.objectContaining({ rol: 'joven', edad: 14 })
+    )
   })
 
   it('rechaza edad mayor a 99', async () => {

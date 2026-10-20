@@ -227,7 +227,7 @@ describe('registrarParticipanteSchema', () => {
   })
 
   it('acepta joven en el borde inferior de la banda', () => {
-    expect(registrarParticipanteSchema.safeParse({ ...onlineCompleto, rol: 'joven', edad: 15 }).success).toBe(true)
+    expect(registrarParticipanteSchema.safeParse({ ...onlineCompleto, rol: 'joven', edad: 14 }).success).toBe(true)
   })
 
   it('acepta joven en el borde superior de la banda', () => {
@@ -239,7 +239,11 @@ describe('registrarParticipanteSchema', () => {
   })
 
   it('rechaza joven por debajo de la banda', () => {
-    expect(legible({ ...onlineCompleto, rol: 'joven', edad: 14 })).toBe('Edad no permitida')
+    expect(legible({ ...onlineCompleto, rol: 'joven', edad: 13 })).toBe('Edad no permitida')
+  })
+
+  it('acepta encargado en el mínimo del rango estándar', () => {
+    expect(registrarParticipanteSchema.safeParse({ ...onlineCompleto, rol: 'encargado', edad: 14 }).success).toBe(true)
   })
 
   it('acepta encargado fuera de la banda de joven', () => {

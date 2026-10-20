@@ -16,7 +16,7 @@ export interface EdadFieldProps
   rangoPermitido?: RangoEdad;
 }
 
-const MINIMO_POR_DEFECTO = 15;
+const MINIMO_POR_DEFECTO = 14;
 const MAXIMO_POR_DEFECTO = 99;
 
 function aEntero(value: string): number | null {

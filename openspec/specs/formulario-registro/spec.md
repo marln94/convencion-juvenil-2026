@@ -57,8 +57,12 @@ El sistema SHALL solicitar los datos del participante (nombre, contacto opcional
 - **WHEN** el usuario ingresa una edad de 0 o negativa
 - **THEN** el sistema muestra `Edad no permitida` y no envía el registro
 
+#### Scenario: Envío con la edad mínima
+- **WHEN** el usuario ingresa 14 años
+- **THEN** el sistema acepta el valor y permite enviar el registro
+
 #### Scenario: Envío con edad por debajo del mínimo
-- **WHEN** el usuario ingresa una edad menor a 15
+- **WHEN** el usuario ingresa una edad menor a 14
 - **THEN** el sistema muestra `Edad no permitida` y no envía el registro
 
 #### Scenario: Envío con edad mayor a 99
@@ -328,7 +332,7 @@ lo que no cabe alcanzable por desplazamiento, en vez de recortarlo por arriba.
   desplazándose
 ### Requirement: Banda de edad por rol en el formulario
 
-El formulario SHALL presentar el campo edad con un control deslizante y una banda que marque el rango permitido del rol seleccionado: de 15 a 30 años para `joven`, y de 15 a 99 años para `encargado` y `nexo`. El campo numérico de edad SHALL estar disponible para todos los roles y SHALL ser la fuente del valor. El deslizante SHALL recorrer el dominio duro completo de 15 a 99 años, de modo que su posición pueda señalar valores que el rol no admite, sin contradecir al campo numérico. Cuando la edad quede fuera del rango del rol, el sistema SHALL mostrar `Edad no permitida` y SHALL bloquear el avance de paso y el envío.
+El formulario SHALL presentar el campo edad con un control deslizante y una banda que marque el rango permitido del rol seleccionado: de 14 a 30 años para `joven`, y de 14 a 99 años para `encargado` y `nexo`. El campo numérico de edad SHALL estar disponible para todos los roles y SHALL ser la fuente del valor. El deslizante SHALL recorrer el dominio duro completo de 14 a 99 años, de modo que su posición pueda señalar valores que el rol no admite, sin contradecir al campo numérico. Cuando la edad quede fuera del rango del rol, el sistema SHALL mostrar `Edad no permitida` y SHALL bloquear el avance de paso y el envío.
 
 #### Scenario: El deslizante aparece con la banda del rol
 - **WHEN** el usuario selecciona cualquier rol
@@ -336,7 +340,7 @@ El formulario SHALL presentar el campo edad con un control deslizante y una band
 
 #### Scenario: La banda de joven ocupa solo el inicio del track
 - **WHEN** el rol es `joven`
-- **THEN** la banda cubre de 15 a 30 sobre un track que va de 15 a 99, es decir aproximadamente el primer 17.86% del recorrido
+- **THEN** la banda cubre de 14 a 30 sobre un track que va de 14 a 99, es decir aproximadamente el primer 18.82% del recorrido
 
 #### Scenario: El deslizante y el campo numérico comparten el valor
 - **WHEN** el usuario mueve el deslizante
@@ -348,7 +352,7 @@ El formulario SHALL presentar el campo edad con un control deslizante y una band
 
 #### Scenario: El valor se conserva al cambiar de rol
 - **WHEN** el usuario captura una edad, cambia el rol a `encargado` y luego vuelve a `joven`
-- **THEN** la edad capturada sigue siendo la misma y la banda vuelve al rango de 15 a 30 años
+- **THEN** la edad capturada sigue siendo la misma y la banda vuelve al rango de 14 a 30 años
 
 #### Scenario: Cambiar de rol vuelve a válida una edad antes rechazada
 - **WHEN** el rol es `joven` con edad 32 y el usuario cambia el rol a `encargado`

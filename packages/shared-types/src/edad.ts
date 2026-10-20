@@ -11,7 +11,7 @@ export interface RangoEdad {
  * Mismo numero que la banda de joven a proposito: el track del deslizador
  * recorre el dominio completo del schema, y la banda se dibuja encima.
  */
-export const EDAD_MINIMA = 15
+export const EDAD_MINIMA = 14
 export const EDAD_MAXIMA = 99
 
 /** Rango exclusivo de `joven`. Fuera de el, el registro se rechaza. */
