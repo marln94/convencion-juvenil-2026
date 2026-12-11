@@ -58,6 +58,10 @@ const resumenDaniel: ResumenParticipante = {
   nombre: 'Participante id-1',
   estadoPago: 'pagado',
   fechaRegistro: '2026-09-01T00:00:00.000Z',
+  region: '1',
+  localidad: 'Tegucigalpa',
+  rol: 'joven',
+  diasAsistencia: ['jueves-24'],
   equipoColor: 'Daniel',
   checkIn: true
 }

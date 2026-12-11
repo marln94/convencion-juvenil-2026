@@ -13,8 +13,9 @@ cuando no hay código QR disponible.
 El sistema SHALL devolver la lista completa de participantes paginada, con filtros opcionales por
 `estadoPago`, `tipoRegistro` y `checkIn`, y SHALL devolver los participantes de un `estadoPago`
 dado ordenados por fecha de registro (descendente). Cada ítem del listado SHALL incluir la
-`fechaRegistro` del participante, de modo que el cliente pueda ordenar la lista completa por fecha
-de registro incluso cuando no se aplica ningún filtro.
+`fechaRegistro`, la `region`, la `localidad`, el `rol` y los `diasAsistencia` del participante, de
+modo que el cliente pueda ordenar y agrupar la lista completa por esos datos y estimar la
+asistencia por día incluso cuando no se aplica ningún filtro.
 
 #### Scenario: Listado sin filtros
 
@@ -35,7 +36,8 @@ de registro incluso cuando no se aplica ningún filtro.
 #### Scenario: Fecha de registro en cada ítem
 
 - **WHEN** se solicita el listado con o sin filtros
-- **THEN** cada ítem devuelto incluye su `fechaRegistro`
+- **THEN** cada ítem devuelto incluye su `fechaRegistro`, `region`, `localidad`, `rol` y
+  `diasAsistencia`
 
 ### Requirement: Detalle de participante
 

@@ -54,6 +54,10 @@ function resumen(participantId: string): ResumenParticipante {
     estadoPago: 'pendiente',
     fechaRegistro: '2026-09-01T00:00:00.000Z',
     tipoRegistro: 'in_situ',
+    region: '1',
+    localidad: 'Tegucigalpa',
+    rol: 'joven',
+    diasAsistencia: ['jueves-24'],
     checkIn: false
   }
 }

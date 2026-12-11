@@ -92,12 +92,23 @@ describe('GET /pagos/:estado', () => {
     expect(listarPorEstadoPagoMock).toHaveBeenCalledWith('pendiente')
     expect(firmarLecturaMock).toHaveBeenCalledWith('comprobantes/a.png')
     const body = (await res.json()) as {
-      items: { tieneComprobante: boolean; vistaComprobanteUrl?: string; motivoRechazo?: string }[]
+      items: {
+        tieneComprobante: boolean
+        vistaComprobanteUrl?: string
+        motivoRechazo?: string
+      }[]
     }
     expect(body.items).toHaveLength(3)
     expect(body.items[0]).toMatchObject({
       participantId: 'id-1',
       nombre: 'Ana Pérez',
+      contacto: '8877-1122',
+      correo: 'ana@example.com',
+      region: '1',
+      localidad: 'Tegucigalpa',
+      rol: 'joven',
+      diasAsistencia: ['jueves-24'],
+      checkIn: false,
       estadoPago: 'pendiente',
       tieneComprobante: true,
       vistaComprobanteUrl: 'https://s3.example.test/comprobantes/a.png?X-Amz-Signature=abc'

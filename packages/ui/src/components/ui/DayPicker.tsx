@@ -11,7 +11,7 @@ export interface DayOption {
 export interface DayPickerProps extends Omit<HTMLAttributes<HTMLFieldSetElement>, "onChange"> {
   label: string;
   required?: boolean;
-  days: DayOption[];
+  days: readonly DayOption[];
   value: string[];
   onChange: (value: string[]) => void;
   error?: string;

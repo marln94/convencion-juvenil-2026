@@ -33,6 +33,10 @@ export interface ResumenParticipante {
   estadoPago: EstadoPago
   fechaRegistro: string
   tipoRegistro?: TipoRegistro
+  region: string
+  localidad: string
+  rol: Rol
+  diasAsistencia: string[]
   equipoColor?: string
   checkIn: boolean
 }
@@ -78,7 +82,14 @@ export interface RevisarPagoInput {
 export interface BandejaPagosItem {
   participantId: string
   nombre: string
+  contacto?: string
   correo?: string
+  region: string
+  localidad: string
+  rol: Rol
+  diasAsistencia: string[]
+  equipoColor?: string
+  checkIn: boolean
   estadoPago: EstadoPago
   motivoRechazo?: string
   tieneComprobante: boolean

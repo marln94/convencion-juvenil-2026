@@ -1,5 +1,5 @@
 import type { Participante, RegistrarParticipanteOutput, Rol } from '@convencion/shared-types'
-import { EDAD_MAXIMA, EDAD_MINIMA, esCorreo, esTelefono, rangoEdadPermitido } from '@convencion/shared-types'
+import { DIAS_CONVENCION, EDAD_MAXIMA, EDAD_MINIMA, OPCIONES_REGIONES, esCorreo, esTelefono, rangoEdadPermitido } from '@convencion/shared-types'
 import { QRCodeSVG } from 'qrcode.react'
 import { useState } from 'react'
 
@@ -11,29 +11,6 @@ import { EquipoChip } from '../lib/equipo-chip'
 import { agregarAlIndice } from '../lib/indice'
 import { sincronizar } from '../lib/sincronizacion'
 import type { OperacionDescartada } from '../lib/cola'
-
-const REGIONES: [string, string][] = [
-  ['1', 'Región 1 - Francisco Morazán 1'],
-  ['2', 'Región 2 - El Paraíso'],
-  ['3', 'Región 3 - Choluteca'],
-  ['4', 'Región 4 - Ocotepeque 1'],
-  ['5', 'Región 5 - Atlántida'],
-  ['6', 'Región 6 - Olancho'],
-  ['7', 'Región 7 - Trojes'],
-  ['8', 'Región 8 - Danlí 1'],
-  ['9', 'Región 9 - Ocotepeque 2'],
-  ['10', 'Región 10 - Francisco Morazán 2'],
-  ['11', 'Región 11 - Lempira'],
-  ['12', 'Región 12 - Cortés'],
-  ['13', 'Región 13 - Danlí 2'],
-]
-
-const DIAS_ASISTENCIA_OPTIONS = [
-  { value: 'jueves-24', label: 'Jueves 24 de diciembre', number: 24, dayName: 'Jueves', dateTime: '2026-12-24' },
-  { value: 'viernes-25', label: 'Viernes 25 de diciembre', number: 25, dayName: 'Viernes', dateTime: '2026-12-25' },
-  { value: 'sabado-26', label: 'Sábado 26 de diciembre', number: 26, dayName: 'Sábado', dateTime: '2026-12-26' },
-  { value: 'domingo-27', label: 'Domingo 27 de diciembre', number: 27, dayName: 'Domingo', dateTime: '2026-12-27' },
-]
 
 const ROLES: [string, string][] = [
   ['joven', 'Joven'],
@@ -75,11 +52,11 @@ function validar(datos: DatosFormulario): string | null {
   if (datos.correo.trim() && !esCorreo(datos.correo.trim())) return 'El correo no tiene un formato válido'
   if (!datos.localidad.trim()) return 'La localidad es obligatoria'
   if (!datos.region) return 'Seleccioná una región válida'
-  if (!REGIONES.some(([r]) => r === datos.region)) return 'Seleccioná una región válida'
+  if (!OPCIONES_REGIONES.some(([r]) => r === datos.region)) return 'Seleccioná una región válida'
   if (!datos.edad.trim()) return 'La edad es obligatoria'
   if (!edadEnRango(datos.edad.trim(), rangoEdadPermitido(datos.rol))) return 'Edad no permitida'
   if (!datos.diasAsistencia || datos.diasAsistencia.length === 0) return 'Seleccioná al menos un día de asistencia'
-  if (!datos.diasAsistencia.every((d) => DIAS_ASISTENCIA_OPTIONS.some((dia) => dia.value === d))) return 'Día de asistencia inválido'
+  if (!datos.diasAsistencia.every((d) => DIAS_CONVENCION.some((dia) => dia.value === d))) return 'Día de asistencia inválido'
   if (!datos.rol) return 'Seleccioná un rol válido'
   if (!ROLES.some(([r]) => r === datos.rol)) return 'Seleccioná un rol válido'
   return null
@@ -121,7 +98,7 @@ export function VistaRegistroInsitu() {
     }
     if (campo === 'region') {
       if (!datos.region) return 'Seleccioná una región válida'
-      if (!REGIONES.some(([r]) => r === datos.region)) return 'Seleccioná una región válida'
+      if (!OPCIONES_REGIONES.some(([r]) => r === datos.region)) return 'Seleccioná una región válida'
     }
     if (campo === 'edad') {
       const v = datos.edad.trim()
@@ -130,7 +107,7 @@ export function VistaRegistroInsitu() {
     }
     if (campo === 'diasAsistencia') {
       if (!datos.diasAsistencia || datos.diasAsistencia.length === 0) return 'Seleccioná al menos un día de asistencia'
-      if (!datos.diasAsistencia.every((d) => DIAS_ASISTENCIA_OPTIONS.some((dia) => dia.value === d))) return 'Día de asistencia inválido'
+      if (!datos.diasAsistencia.every((d) => DIAS_CONVENCION.some((dia) => dia.value === d))) return 'Día de asistencia inválido'
     }
     if (campo === 'rol') {
       if (!datos.rol) return 'Seleccioná un rol válido'
@@ -169,6 +146,10 @@ export function VistaRegistroInsitu() {
         nombre: payload.nombre,
         estadoPago: 'pagado',
         fechaRegistro: new Date().toISOString(),
+        region: payload.region,
+        localidad: payload.localidad,
+        rol: payload.rol,
+        diasAsistencia: payload.diasAsistencia,
         equipoColor,
         checkIn: true,
       })
@@ -266,7 +247,7 @@ export function VistaRegistroInsitu() {
             label="Región"
             value={datos.region}
             onChange={(v) => actualizar('region', v)} onBlur={() => setTocado(t => ({...t,"region":true}))} error={errorDe("region")}
-            options={REGIONES}
+            options={OPCIONES_REGIONES}
             required
           />
           <Select
@@ -287,7 +268,7 @@ export function VistaRegistroInsitu() {
           />
           <DayPicker
             label="Días de asistencia"
-            days={DIAS_ASISTENCIA_OPTIONS}
+            days={DIAS_CONVENCION}
             value={datos.diasAsistencia}
             onChange={(val) => actualizar('diasAsistencia', val)}
             required

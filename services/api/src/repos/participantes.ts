@@ -78,6 +78,10 @@ function aResumen(participante: Participante): ResumenParticipante {
     nombre: participante.nombre,
     estadoPago: participante.estadoPago,
     fechaRegistro: participante.fechaRegistro,
+    region: participante.region,
+    localidad: participante.localidad,
+    rol: participante.rol,
+    diasAsistencia: participante.diasAsistencia,
     checkIn: participante.checkIn
   }
   if (participante.tipoRegistro) {

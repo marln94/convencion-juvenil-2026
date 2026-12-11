@@ -3,7 +3,7 @@ import { Fragment, useCallback, useRef, useState } from 'react'
 import { QRCodeCanvas } from 'qrcode.react'
 import { ApiError } from '@convencion/api-client'
 import type { RegistrarParticipanteOutput, Rol } from '@convencion/shared-types'
-import { EDAD_MAXIMA, EDAD_MINIMA, esTelefono, rangoEdadPermitido } from '@convencion/shared-types'
+import { DIAS_CONVENCION, EDAD_MAXIMA, EDAD_MINIMA, OPCIONES_REGIONES, esTelefono, rangoEdadPermitido } from '@convencion/shared-types'
 
 import { Alert, Button, Card, DayPicker, EdadField, edadEnRango, Input, Select, StepIndicator, TelefonoInput, VistaHeader, Hero, Brush, Container, Section, InfoBlock } from '@convencion/ui/components/ui'
 import { SloganLockup } from '@convencion/ui/components/decorative'
@@ -57,29 +57,6 @@ const DATOS_INICIALES: DatosFormulario = {
 }
 
 const PATRON_CORREO = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-
-const REGIONES: [string, string][] = [
-  ['1', 'Región 1 - Francisco Morazán 1'],
-  ['2', 'Región 2 - El Paraíso'],
-  ['3', 'Región 3 - Choluteca'],
-  ['4', 'Región 4 - Ocotepeque 1'],
-  ['5', 'Región 5 - Atlántida'],
-  ['6', 'Región 6 - Olancho'],
-  ['7', 'Región 7 - Trojes'],
-  ['8', 'Región 8 - Danlí 1'],
-  ['9', 'Región 9 - Ocotepeque 2'],
-  ['10', 'Región 10 - Francisco Morazán 2'],
-  ['11', 'Región 11 - Lempira'],
-  ['12', 'Región 12 - Cortés'],
-  ['13', 'Región 13 - Danlí 2'],
-]
-
-const DIAS_ASISTENCIA_OPTIONS = [
-  { value: 'jueves-24', label: 'Jueves 24 de diciembre', number: 24, dayName: 'Jueves', dateTime: '2026-12-24' },
-  { value: 'viernes-25', label: 'Viernes 25 de diciembre', number: 25, dayName: 'Viernes', dateTime: '2026-12-25' },
-  { value: 'sabado-26', label: 'Sábado 26 de diciembre', number: 26, dayName: 'Sábado', dateTime: '2026-12-26' },
-  { value: 'domingo-27', label: 'Domingo 27 de diciembre', number: 27, dayName: 'Domingo', dateTime: '2026-12-27' },
-]
 
 const ROLES: [string, string][] = [
   ['joven', 'Joven'],
@@ -156,7 +133,7 @@ export function App() {
         case 'region': {
           const v = datos.region
           if (!v) return 'Seleccioná una región válida'
-          if (!REGIONES.some(([r]) => r === v)) return 'Seleccioná una región válida'
+          if (!OPCIONES_REGIONES.some(([r]) => r === v)) return 'Seleccioná una región válida'
           return undefined
         }
         case 'edad': {
@@ -168,7 +145,7 @@ export function App() {
         case 'diasAsistencia': {
           const v = datos.diasAsistencia
           if (!v || v.length === 0) return 'Seleccioná al menos un día de asistencia'
-          if (!v.every((d) => DIAS_ASISTENCIA_OPTIONS.some((dia) => dia.value === d))) return 'Día de asistencia inválido'
+          if (!v.every((d) => DIAS_CONVENCION.some((dia) => dia.value === d))) return 'Día de asistencia inválido'
           return undefined
         }
         case 'rol': {
@@ -429,7 +406,7 @@ export function App() {
                                     onChange={actualizar('region')}
                                     onBlur={() => tocar('region')}
                                     required
-                                    options={REGIONES}
+                                    options={OPCIONES_REGIONES}
                                     placeholder="Seleccioná una región"
                                     error={errorDe('region')}
                                   />
@@ -456,7 +433,7 @@ export function App() {
                                     onChange={actualizar('diasAsistencia')}
                                     onBlur={() => tocar('diasAsistencia')}
                                     required
-                                    days={DIAS_ASISTENCIA_OPTIONS}
+                                    days={DIAS_CONVENCION}
                                     error={errorDe('diasAsistencia')}
                                   />
                                 )}

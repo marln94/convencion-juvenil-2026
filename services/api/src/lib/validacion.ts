@@ -1,11 +1,11 @@
-import { EDAD_MAXIMA, EDAD_MINIMA, PATRON_CORREO, esCorreo, esTelefono, normalizarTelefono, rangoEdadPermitido } from '@convencion/shared-types'
+import { EDAD_MAXIMA, EDAD_MINIMA, IDS_DIAS, IDS_REGIONES, PATRON_CORREO, esCorreo, esTelefono, normalizarTelefono, rangoEdadPermitido } from '@convencion/shared-types'
 import { z } from 'zod'
 
 import { CONTENT_TYPES_PERMITIDOS } from './comprobante.js'
 
 const TIPOS_REGISTRO = ['online', 'in_situ'] as const
-const REGIONES = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13'] as const
-const DIAS_ASISTENCIA = ['jueves-24', 'viernes-25', 'sabado-26', 'domingo-27'] as const
+const REGIONES = IDS_REGIONES
+const DIAS_ASISTENCIA = IDS_DIAS
 const ROLES = ['joven', 'encargado', 'nexo'] as const
 
 /**
