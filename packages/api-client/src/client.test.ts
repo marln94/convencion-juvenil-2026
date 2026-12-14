@@ -89,19 +89,19 @@ describe('createApiClient', () => {
     vi.stubGlobal('fetch', fetchMock)
 
     const api = createApiClient('https://api.example.test')
-    await api.asignarEquipo({ participantId: 'p-1', equipoColor: 'Daniel' })
+    await api.asignarEquipo({ participantId: 'p-1', equipoColor: 'Leal' })
 
     const [url, init] = fetchMock.mock.calls[0]!
     expect(String(url)).toBe('https://api.example.test/equipos/asignar')
     expect((init as RequestInit).method).toBe('POST')
     expect(JSON.parse((init as RequestInit).body as string)).toEqual({
       participantId: 'p-1',
-      equipoColor: 'Daniel'
+      equipoColor: 'Leal'
     })
   })
 
   it('obtiene los conteos por equipo', async () => {
-    const fetchMock = vi.fn().mockResolvedValue(jsonResponse({ Daniel: 3, Rut: 1 }, 200))
+    const fetchMock = vi.fn().mockResolvedValue(jsonResponse({ Leal: 3, Manso: 1 }, 200))
     vi.stubGlobal('fetch', fetchMock)
 
     const api = createApiClient('https://api.example.test')
@@ -112,16 +112,16 @@ describe('createApiClient', () => {
   })
 
   it('actualiza los colores de equipos', async () => {
-    const fetchMock = vi.fn().mockResolvedValue(jsonResponse({ configId: 'equipos', colores: ['verde'] }, 200))
+    const fetchMock = vi.fn().mockResolvedValue(jsonResponse({ configId: 'equipos', colores: ['Leal'] }, 200))
     vi.stubGlobal('fetch', fetchMock)
 
     const api = createApiClient('https://api.example.test')
-    await api.configEquipos({ colores: ['verde'] })
+    await api.configEquipos({ colores: ['Leal'] })
 
     const [url, init] = fetchMock.mock.calls[0]!
     expect(String(url)).toBe('https://api.example.test/equipos/config')
     expect((init as RequestInit).method).toBe('POST')
-    expect(JSON.parse((init as RequestInit).body as string)).toEqual({ colores: ['verde'] })
+    expect(JSON.parse((init as RequestInit).body as string)).toEqual({ colores: ['Leal'] })
   })
 
   it('obtiene la asignación completa de equipos', async () => {

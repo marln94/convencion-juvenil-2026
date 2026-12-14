@@ -26,8 +26,8 @@ function participantesCon(intensidades: Record<string, number>) {
 
 describe('hexPorNombre', () => {
   it('devuelve el color de cada equipo conocido', () => {
-    expect(hexPorNombre('Daniel')).toBe('#FFD130')
-    expect(hexPorNombre('Nehemías')).toBe('#FFFFFF')
+    expect(hexPorNombre('Leal')).toBe('#FFD130')
+    expect(hexPorNombre('Justo')).toBe('#FFFFFF')
   })
 
   it('devuelve undefined para un color desconocido', () => {
@@ -48,22 +48,22 @@ describe('textoSobreColor', () => {
 })
 
 describe('contarPorEquipoLocal', () => {
-  it('inicializa los 13 equipos en cero', () => {
+  it('inicializa los 12 equipos en cero', () => {
     const conteos = contarPorEquipoLocal([])
-    expect(Object.keys(conteos)).toHaveLength(13)
+    expect(Object.keys(conteos)).toHaveLength(12)
     expect(Object.values(conteos).every((conteo) => conteo === 0)).toBe(true)
   })
 
   it('cuenta solo equipos de la lista oficial', () => {
     const conteos = contarPorEquipoLocal([
-      resumen('Daniel'),
-      resumen('Daniel'),
-      resumen('María'),
-      resumen('Azul'), // antiguo nombre en español: se ignora
+      resumen('Leal'),
+      resumen('Leal'),
+      resumen('Santo'),
+      resumen('Azul'), // nombre fuera de la lista oficial: se ignora
       resumen()
     ])
-    expect(conteos['Daniel']).toBe(2)
-    expect(conteos['María']).toBe(1)
+    expect(conteos['Leal']).toBe(2)
+    expect(conteos['Santo']).toBe(1)
   })
 })
 
@@ -78,7 +78,7 @@ describe('resumenAsignacionPagados', () => {
   it('cuenta como sin equipo solo a los pagados que aún no tienen equipo', () => {
     const resumen = resumenAsignacionPagados([
       pago('pagado'),
-      pago('pagado', 'Daniel'),
+      pago('pagado', 'Leal'),
       pago('pendiente'),
       pago('rechazado')
     ])
@@ -89,7 +89,7 @@ describe('resumenAsignacionPagados', () => {
     const resumen = resumenAsignacionPagados([
       pago('pendiente'),
       pago('rechazado'),
-      pago('rechazado', 'María')
+      pago('rechazado', 'Santo')
     ])
     expect(resumen).toEqual({ pagados: 0, asignados: 0, sinEquipo: 0 })
   })
@@ -101,14 +101,14 @@ describe('resumenAsignacionPagados', () => {
 
 describe('elegirEquipoLocal', () => {
   it('elige el equipo con menor conteo, desempatando con el rng', () => {
-    const participantes = participantesCon({ Daniel: 2, José: 2, Abel: 2, David: 2 })
+    const participantes = participantesCon({ Leal: 2, Paciente: 2, Humilde: 2, Amoroso: 2 })
     const rngBajo = () => 0
     const rngAlto = () => 0.9999
 
     const elegido = elegirEquipoLocal(participantes, rngBajo)
     const alternativo = elegirEquipoLocal(participantes, rngAlto)
-    expect(['Daniel', 'José', 'Abel', 'David']).toContain(elegido)
-    expect(['Daniel', 'José', 'Abel', 'David']).toContain(alternativo)
+    expect(['Leal', 'Paciente', 'Humilde', 'Amoroso']).toContain(elegido)
+    expect(['Leal', 'Paciente', 'Humilde', 'Amoroso']).toContain(alternativo)
     expect(new Set([elegido, alternativo]).size).toBe(2)
   })
 })

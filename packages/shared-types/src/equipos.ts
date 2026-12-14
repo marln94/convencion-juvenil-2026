@@ -4,24 +4,23 @@ export interface Equipo {
 }
 
 /**
- * Lista fija de los 13 equipos de la convención. Fuente única: el servidor
+ * Lista fija de los 12 equipos de la convención. Fuente única: el servidor
  * deriva los nombres por defecto y el panel el mapa `nombre → hex`, para que
  * ambos no puedan divergir.
  */
 export const EQUIPOS: readonly Equipo[] = [
-  { nombre: 'Daniel', hex: '#FFD130' },
-  { nombre: 'Timoteo', hex: '#FD8211' },
-  { nombre: 'José', hex: '#FF103A' },
-  { nombre: 'Abel', hex: '#E71F93' },
-  { nombre: 'David', hex: '#8C51FF' },
-  { nombre: 'Rut', hex: '#2048FF' },
-  { nombre: 'Mardoqueo', hex: '#9ADAFF' },
-  { nombre: 'Pedro', hex: '#00D6BF' },
-  { nombre: 'Mathias', hex: '#74CB01' },
-  { nombre: 'María', hex: '#2E6417' },
-  { nombre: 'Josué', hex: '#852F1C' },
-  { nombre: 'Caleb', hex: '#2B272F' },
-  { nombre: 'Nehemías', hex: '#FFFFFF' }
+  { nombre: 'Leal', hex: '#FFD130' },
+  { nombre: 'Santo', hex: '#FD8211' },
+  { nombre: 'Paciente', hex: '#FF103A' },
+  { nombre: 'Humilde', hex: '#E71F93' },
+  { nombre: 'Amoroso', hex: '#8C51FF' },
+  { nombre: 'Manso', hex: '#2048FF' },
+  { nombre: 'Gozoso', hex: '#9ADAFF' },
+  { nombre: 'Compasivo', hex: '#00D6BF' },
+  { nombre: 'Perseverante', hex: '#74CB01' },
+  { nombre: 'Amable', hex: '#852F1C' },
+  { nombre: 'Honesto', hex: '#2B272F' },
+  { nombre: 'Justo', hex: '#FFFFFF' }
 ] as const
 
 export const nombresEquipos: readonly string[] = EQUIPOS.map((equipo) => equipo.nombre)

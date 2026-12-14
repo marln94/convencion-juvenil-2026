@@ -53,7 +53,7 @@ describe('matriz de roles', () => {
     expect(esRutaPermitida('staff', 'GET', '/pagos/pendientes')).toBe(false)
     expect(esRutaPermitida('staff', 'POST', '/equipos/asignar')).toBe(false)
     expect(esRutaPermitida('staff', 'GET', '/equipos')).toBe(false)
-    expect(esRutaPermitida('staff', 'GET', '/equipos/Daniel')).toBe(false)
+    expect(esRutaPermitida('staff', 'GET', '/equipos/Leal')).toBe(false)
     expect(esRutaPermitida('staff', 'POST', '/checkin-mal')).toBe(false)
   })
 

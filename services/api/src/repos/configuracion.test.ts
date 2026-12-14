@@ -16,7 +16,7 @@ beforeEach(() => {
 describe('obtenerConfiguracionEquipos', () => {
   it('lee la fila de configuración sobre la clave "equipos"', async () => {
     sendMock.mockResolvedValueOnce({
-      Item: { clave: 'equipos', colores: ['Daniel', 'Rut'] }
+      Item: { clave: 'equipos', colores: ['Leal', 'Manso'] }
     })
 
     const config = await obtenerConfiguracionEquipos()
@@ -31,7 +31,7 @@ describe('obtenerConfiguracionEquipos', () => {
     )
     expect(config).toEqual({
       configId: 'equipos',
-      colores: ['Daniel', 'Rut']
+      colores: ['Leal', 'Manso']
     })
   })
 
@@ -55,18 +55,18 @@ describe('actualizarColores', () => {
     sendMock
       .mockResolvedValueOnce({})
       .mockResolvedValueOnce({
-        Item: { clave: 'equipos', colores: ['Daniel', 'Rut'] }
+        Item: { clave: 'equipos', colores: ['Leal', 'Manso'] }
       })
 
-    const config = await actualizarColores(['Daniel', 'Rut'])
+    const config = await actualizarColores(['Leal', 'Manso'])
 
-    expect(config.colores).toEqual(['Daniel', 'Rut'])
+    expect(config.colores).toEqual(['Leal', 'Manso'])
     const llamadaUpdate = sendMock.mock.calls.find(([cmd]) => cmd.constructor.name === 'UpdateCommand')
     const input = llamadaUpdate![0].input as {
       UpdateExpression: string
       ExpressionAttributeValues: Record<string, unknown>
     }
     expect(input.UpdateExpression).toBe('SET colores = :colores')
-    expect(input.ExpressionAttributeValues[':colores']).toEqual(['Daniel', 'Rut'])
+    expect(input.ExpressionAttributeValues[':colores']).toEqual(['Leal', 'Manso'])
   })
 })

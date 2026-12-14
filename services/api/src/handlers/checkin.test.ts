@@ -113,19 +113,19 @@ describe('POST /checkin', () => {
     obtenerParticipanteMock.mockResolvedValue(participanteBase)
     marcarCheckInMock.mockResolvedValue('2026-09-10T10:15:00.000Z')
 
-    const res = await hacerPost({ participantId: 'id-1', equipoColor: 'Daniel' })
+    const res = await hacerPost({ participantId: 'id-1', equipoColor: 'Leal' })
 
     expect(res.status).toBe(200)
-    expect(marcarCheckInMock).toHaveBeenCalledWith('id-1', 'Daniel')
+    expect(marcarCheckInMock).toHaveBeenCalledWith('id-1', 'Leal')
     const body = (await res.json()) as { participante: Participante }
-    expect(body.participante.equipoColor).toBe('Daniel')
+    expect(body.participante.equipoColor).toBe('Leal')
   })
 
   it('rechaza 400 si el equipo no está en la lista activa', async () => {
     obtenerParticipanteMock.mockResolvedValue(participanteBase)
     obtenerConfiguracionEquiposMock.mockResolvedValue({
       configId: 'equipos',
-      colores: ['Daniel']
+      colores: ['Leal']
     })
 
     const res = await hacerPost({ participantId: 'id-1', equipoColor: 'Azul' })
@@ -136,13 +136,13 @@ describe('POST /checkin', () => {
   })
 
   it('conserva el equipo ya asignado en un re-escaneo sin equipo', async () => {
-    obtenerParticipanteMock.mockResolvedValue({ ...participanteBase, equipoColor: 'Rut' })
+    obtenerParticipanteMock.mockResolvedValue({ ...participanteBase, equipoColor: 'Manso' })
     marcarCheckInMock.mockResolvedValue('2026-09-10T18:00:00.000Z')
 
     const res = await hacerPost({ participantId: 'id-1' })
 
     const body = (await res.json()) as { participante: Participante }
-    expect(body.participante.equipoColor).toBe('Rut')
+    expect(body.participante.equipoColor).toBe('Manso')
     expect(marcarCheckInMock).toHaveBeenCalledWith('id-1', undefined)
   })
 })

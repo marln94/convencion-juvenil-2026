@@ -53,7 +53,7 @@ function pagado(id: string): Participante {
   }
 }
 
-const resumenDaniel: ResumenParticipante = {
+const resumenLeal: ResumenParticipante = {
   participantId: 'id-1',
   nombre: 'Participante id-1',
   estadoPago: 'pagado',
@@ -62,7 +62,7 @@ const resumenDaniel: ResumenParticipante = {
   localidad: 'Tegucigalpa',
   rol: 'joven',
   diasAsistencia: ['jueves-24'],
-  equipoColor: 'Daniel',
+  equipoColor: 'Leal',
   checkIn: true
 }
 
@@ -82,18 +82,18 @@ function reiniciarMocks(): void {
 
 describe('POST /equipos/asignar', () => {
   it('reasigna el equipo de un participante y lo devuelve', async () => {
-    const pagadoDaniel = { ...pagado('id-1'), equipoColor: 'Daniel' }
-    obtenerParticipanteMock.mockResolvedValue(pagadoDaniel)
-    asignarEquipoColorManualMock.mockResolvedValue(pagadoDaniel)
+    const pagadoLeal = { ...pagado('id-1'), equipoColor: 'Leal' }
+    obtenerParticipanteMock.mockResolvedValue(pagadoLeal)
+    asignarEquipoColorManualMock.mockResolvedValue(pagadoLeal)
 
     const res = await app.request('/equipos/asignar', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ participantId: 'id-1', equipoColor: 'Rut' })
+      body: JSON.stringify({ participantId: 'id-1', equipoColor: 'Manso' })
     })
 
     expect(res.status).toBe(200)
-    expect(asignarEquipoColorManualMock).toHaveBeenCalledWith('id-1', 'Rut')
+    expect(asignarEquipoColorManualMock).toHaveBeenCalledWith('id-1', 'Manso')
     const body = (await res.json()) as { participante: Participante }
     expect(body.participante.participantId).toBe('id-1')
   })
@@ -104,7 +104,7 @@ describe('POST /equipos/asignar', () => {
     const res = await app.request('/equipos/asignar', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ participantId: 'fantasma', equipoColor: 'Rut' })
+      body: JSON.stringify({ participantId: 'fantasma', equipoColor: 'Manso' })
     })
 
     expect(res.status).toBe(404)
@@ -114,7 +114,7 @@ describe('POST /equipos/asignar', () => {
 
   it('rechaza 400 si el equipo no está en la lista activa', async () => {
     obtenerParticipanteMock.mockResolvedValue(pagado('id-1'))
-    contarPorEquipoMock.mockResolvedValue({ Daniel: 1 })
+    contarPorEquipoMock.mockResolvedValue({ Leal: 1 })
 
     const res = await app.request('/equipos/asignar', {
       method: 'POST',
@@ -141,24 +141,24 @@ describe('POST /equipos/asignar', () => {
 
 describe('GET /equipos/conteos', () => {
   it('devuelve los conteos de la lista por defecto', async () => {
-    contarPorEquipoMock.mockResolvedValue({ Daniel: 10, Rut: 9 })
+    contarPorEquipoMock.mockResolvedValue({ Leal: 10, Manso: 9 })
 
     const res = await app.request('/equipos/conteos', { method: 'GET' })
 
     expect(res.status).toBe(200)
-    expect(await res.json()).toEqual({ Daniel: 10, Rut: 9 })
+    expect(await res.json()).toEqual({ Leal: 10, Manso: 9 })
     expect(contarPorEquipoMock).toHaveBeenCalledWith(
-      expect.arrayContaining(['Daniel', 'Timoteo', 'Nehemías'])
+      expect.arrayContaining(['Leal', 'Santo', 'Justo'])
     )
   })
 
   it('usa la lista configurada cuando existe', async () => {
-    obtenerConfigMock.mockResolvedValue({ configId: 'equipos', colores: ['Daniel', 'Rut'] })
-    contarPorEquipoMock.mockResolvedValue({ Daniel: 1, Rut: 2 })
+    obtenerConfigMock.mockResolvedValue({ configId: 'equipos', colores: ['Leal', 'Manso'] })
+    contarPorEquipoMock.mockResolvedValue({ Leal: 1, Manso: 2 })
 
     await app.request('/equipos/conteos', { method: 'GET' })
 
-    expect(contarPorEquipoMock).toHaveBeenCalledWith(['Daniel', 'Rut'])
+    expect(contarPorEquipoMock).toHaveBeenCalledWith(['Leal', 'Manso'])
   })
 })
 
@@ -166,18 +166,18 @@ describe('POST /equipos/config', () => {
   it('guarda la lista de equipos y devuelve la configuración', async () => {
     actualizarColoresMock.mockResolvedValue({
       configId: 'equipos',
-      colores: ['Daniel', 'Rut']
+      colores: ['Leal', 'Manso']
     })
 
     const res = await app.request('/equipos/config', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ colores: ['Daniel', 'Rut'] })
+      body: JSON.stringify({ colores: ['Leal', 'Manso'] })
     })
 
     expect(res.status).toBe(200)
-    expect(actualizarColoresMock).toHaveBeenCalledWith(['Daniel', 'Rut'])
-    expect(await res.json()).toEqual({ configId: 'equipos', colores: ['Daniel', 'Rut'] })
+    expect(actualizarColoresMock).toHaveBeenCalledWith(['Leal', 'Manso'])
+    expect(await res.json()).toEqual({ configId: 'equipos', colores: ['Leal', 'Manso'] })
   })
 
   it('responde 400 si la lista de equipos está vacía', async () => {
@@ -194,20 +194,20 @@ describe('POST /equipos/config', () => {
 
 describe('GET /equipos/:color y GET /equipos', () => {
   it('devuelve los integrantes de un equipo', async () => {
-    listarIntegrantesMock.mockResolvedValue([resumenDaniel])
+    listarIntegrantesMock.mockResolvedValue([resumenLeal])
 
-    const res = await app.request('/equipos/Daniel', { method: 'GET' })
+    const res = await app.request('/equipos/Leal', { method: 'GET' })
 
     expect(res.status).toBe(200)
-    expect(listarIntegrantesMock).toHaveBeenCalledWith('Daniel')
-    expect(await res.json()).toEqual({ color: 'Daniel', items: [resumenDaniel] })
+    expect(listarIntegrantesMock).toHaveBeenCalledWith('Leal')
+    expect(await res.json()).toEqual({ color: 'Leal', items: [resumenLeal] })
   })
 
   it('devuelve la asignación completa con conteos', async () => {
     listarIntegrantesMock.mockImplementation(async (color: string) =>
-      color === 'Daniel' ? [resumenDaniel] : []
+      color === 'Leal' ? [resumenLeal] : []
     )
-    contarPorEquipoMock.mockResolvedValue({ Daniel: 1 })
+    contarPorEquipoMock.mockResolvedValue({ Leal: 1 })
 
     const res = await app.request('/equipos', { method: 'GET' })
 
@@ -217,21 +217,21 @@ describe('GET /equipos/:color y GET /equipos', () => {
       porColor: Record<string, string[]>
       conteos: Record<string, number>
     }
-    expect(body.asignacion).toEqual({ 'id-1': 'Daniel' })
-    expect(body.porColor['Daniel']).toEqual(['id-1'])
-    expect(body.conteos['Daniel']).toBe(1)
+    expect(body.asignacion).toEqual({ 'id-1': 'Leal' })
+    expect(body.porColor['Leal']).toEqual(['id-1'])
+    expect(body.conteos['Leal']).toBe(1)
   })
 
   it('usa los equipos configurados en GET /equipos', async () => {
-    obtenerConfigMock.mockResolvedValue({ configId: 'equipos', colores: ['Daniel', 'Rut'] })
+    obtenerConfigMock.mockResolvedValue({ configId: 'equipos', colores: ['Leal', 'Manso'] })
     listarIntegrantesMock.mockResolvedValue([])
-    contarPorEquipoMock.mockResolvedValue({ Daniel: 0, Rut: 0 })
+    contarPorEquipoMock.mockResolvedValue({ Leal: 0, Manso: 0 })
 
     const res = await app.request('/equipos', { method: 'GET' })
 
     expect(res.status).toBe(200)
-    expect(listarIntegrantesMock).toHaveBeenCalledWith('Daniel')
-    expect(listarIntegrantesMock).toHaveBeenCalledWith('Rut')
-    expect(contarPorEquipoMock).toHaveBeenCalledWith(['Daniel', 'Rut'])
+    expect(listarIntegrantesMock).toHaveBeenCalledWith('Leal')
+    expect(listarIntegrantesMock).toHaveBeenCalledWith('Manso')
+    expect(contarPorEquipoMock).toHaveBeenCalledWith(['Leal', 'Manso'])
   })
 })

@@ -5,26 +5,25 @@ import { EQUIPOS, elegirEquipo, nombresEquipos } from '@convencion/shared-types'
 import { barajar, crearGeneradorAleatorio } from './sorteo.js'
 
 const EQUIPOS_ESPERADOS = [
-  { nombre: 'Daniel', hex: '#FFD130' },
-  { nombre: 'Timoteo', hex: '#FD8211' },
-  { nombre: 'José', hex: '#FF103A' },
-  { nombre: 'Abel', hex: '#E71F93' },
-  { nombre: 'David', hex: '#8C51FF' },
-  { nombre: 'Rut', hex: '#2048FF' },
-  { nombre: 'Mardoqueo', hex: '#9ADAFF' },
-  { nombre: 'Pedro', hex: '#00D6BF' },
-  { nombre: 'Mathias', hex: '#74CB01' },
-  { nombre: 'María', hex: '#2E6417' },
-  { nombre: 'Josué', hex: '#852F1C' },
-  { nombre: 'Caleb', hex: '#2B272F' },
-  { nombre: 'Nehemías', hex: '#FFFFFF' }
+  { nombre: 'Leal', hex: '#FFD130' },
+  { nombre: 'Santo', hex: '#FD8211' },
+  { nombre: 'Paciente', hex: '#FF103A' },
+  { nombre: 'Humilde', hex: '#E71F93' },
+  { nombre: 'Amoroso', hex: '#8C51FF' },
+  { nombre: 'Manso', hex: '#2048FF' },
+  { nombre: 'Gozoso', hex: '#9ADAFF' },
+  { nombre: 'Compasivo', hex: '#00D6BF' },
+  { nombre: 'Perseverante', hex: '#74CB01' },
+  { nombre: 'Amable', hex: '#852F1C' },
+  { nombre: 'Honesto', hex: '#2B272F' },
+  { nombre: 'Justo', hex: '#FFFFFF' }
 ] as const
 
 describe('EQUIPOS', () => {
-  it('es la lista acordada de 13 equipos con nombre y color', () => {
+  it('es la lista acordada de 12 equipos con nombre y color', () => {
     expect(EQUIPOS).toEqual(EQUIPOS_ESPERADOS)
-    expect(nombresEquipos).toHaveLength(13)
-    expect(new Set(nombresEquipos).size).toBe(13)
+    expect(nombresEquipos).toHaveLength(12)
+    expect(new Set(nombresEquipos).size).toBe(12)
   })
 })
 
@@ -35,15 +34,15 @@ describe('elegirEquipo', () => {
     return conteos
   }
 
-  it('reparte a los primeros asistentes en equipos distintos completando los 13', () => {
+  it('reparte a los primeros asistentes en equipos distintos completando los 12', () => {
     const conteos = conteosVacios()
     const asignados: string[] = []
-    for (let i = 0; i < 13; i++) {
+    for (let i = 0; i < 12; i++) {
       const equipo = elegirEquipo(conteos, crearGeneradorAleatorio(`arranque-${i}`))
       conteos[equipo]!++
       asignados.push(equipo)
     }
-    expect(new Set(asignados).size).toBe(13)
+    expect(new Set(asignados).size).toBe(12)
   })
 
   it('reparte 800 asignaciones consecutivas con diferencia máxima de 1', () => {
@@ -59,28 +58,28 @@ describe('elegirEquipo', () => {
   it('elige solo entre los equipos con el mínimo actual', () => {
     const conteos: Record<string, number> = {}
     for (const nombre of nombresEquipos) conteos[nombre] = 3
-    conteos['Daniel'] = 1
-    conteos['María'] = 1
+    conteos['Leal'] = 1
+    conteos['Santo'] = 1
 
     for (let i = 0; i < 20; i++) {
       const equipo = elegirEquipo(conteos, crearGeneradorAleatorio(`min-${i}`))
-      expect(['Daniel', 'María']).toContain(equipo)
+      expect(['Leal', 'Santo']).toContain(equipo)
     }
   })
 
   it('desempata aleatoriamente sin orden fijo de prioridad', () => {
     const conteos: Record<string, number> = {}
     for (const nombre of nombresEquipos) conteos[nombre] = 5
-    conteos['David'] = 2
-    conteos['Pedro'] = 2
+    conteos['Amoroso'] = 2
+    conteos['Compasivo'] = 2
 
     const rngBajo = () => 0
     const rngAlto = () => 0.9999
 
     const delBajo = elegirEquipo(conteos, rngBajo)
     const delAlto = elegirEquipo(conteos, rngAlto)
-    expect(['David', 'Pedro']).toContain(delBajo)
-    expect(['David', 'Pedro']).toContain(delAlto)
+    expect(['Amoroso', 'Compasivo']).toContain(delBajo)
+    expect(['Amoroso', 'Compasivo']).toContain(delAlto)
     expect(new Set([delBajo, delAlto]).size).toBe(2)
   })
 

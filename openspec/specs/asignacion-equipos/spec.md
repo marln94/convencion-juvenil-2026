@@ -130,16 +130,16 @@ por un usuario `staff`.
 
 ### Requirement: Lista de equipos con nombre y color
 
-El sistema SHALL identificar a cada uno de los 13 equipos por un nombre y un color hexadecimal,
+El sistema SHALL identificar a cada uno de los 12 equipos por un nombre y un color hexadecimal,
 SHALL usar la lista por defecto definida en el sistema cuando no exista configuración
 guardada y SHALL usar la configuración guardada cuando exista. Los nombres de los equipos de
-esta convención son Daniel, Timoteo, José, Abel, David, Rut, Mardoqueo, Pedro, Mathias, María,
-Josué, Caleb y Nehemías.
+esta convención son Leal, Santo, Paciente, Humilde, Amoroso, Manso, Gozoso, Compasivo, Perseverante, Amable,
+Honesto y Justo.
 
 #### Scenario: Uso de la lista por defecto
 
 - **WHEN** no existe configuración de equipos guardada
-- **THEN** el sistema usa los 13 equipos por defecto con sus nombres y colores
+- **THEN** el sistema usa los 12 equipos por defecto con sus nombres y colores
 
 #### Scenario: Configuración guardada
 

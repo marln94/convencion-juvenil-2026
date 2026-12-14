@@ -93,7 +93,7 @@ describe('POST /inscripciones (in situ)', () => {
       nombre: 'Leo García',
       contacto: '8877-1122',
       tipoRegistro: 'in_situ',
-      equipoColor: 'David',
+      equipoColor: 'Amoroso',
       localidad: 'San Pedro Sula',
       region: '12',
       edad: 30,
@@ -105,12 +105,12 @@ describe('POST /inscripciones (in situ)', () => {
     expect(res.status).toBe(201)
     expect(body.participante.estadoPago).toBe('pagado')
     expect(body.participante.tipoRegistro).toBe('in_situ')
-    expect(body.participante.equipoColor).toBe('David')
+    expect(body.participante.equipoColor).toBe('Amoroso')
     expect(body.participante.checkIn).toBe(true)
     expect(body.participante.checkInTimestamp).toBeDefined()
     expect(body.codigoQr).toBe(body.participante.participantId)
     expect(crearParticipanteMock).toHaveBeenCalledWith(
-      expect.objectContaining({ equipoColor: 'David', checkIn: true })
+      expect.objectContaining({ equipoColor: 'Amoroso', checkIn: true })
     )
   })
 
@@ -132,7 +132,7 @@ describe('POST /inscripciones (in situ)', () => {
   })
 
   it('rechaza 400 si el equipo no está en la lista activa', async () => {
-    obtenerConfiguracionEquiposMock.mockResolvedValue({ configId: 'equipos', colores: ['David'] })
+    obtenerConfiguracionEquiposMock.mockResolvedValue({ configId: 'equipos', colores: ['Amoroso'] })
 
     const res = await post('/inscripciones', {
       nombre: 'Leo García',
@@ -158,7 +158,7 @@ describe('POST /inscripciones (in situ)', () => {
       nombre: 'Leo García',
       contacto: '8877-1122',
       tipoRegistro: 'in_situ',
-      equipoColor: 'Rut',
+      equipoColor: 'Manso',
       localidad: 'San Pedro Sula',
       region: '12',
       edad: 30,
@@ -181,7 +181,7 @@ describe('POST /inscripciones (in situ)', () => {
       nombre: 'Leo García',
       contacto: '8877-1122',
       tipoRegistro: 'in_situ',
-      equipoColor: 'Rut',
+      equipoColor: 'Manso',
       localidad: 'San Pedro Sula',
       region: '12',
       edad: 30,

@@ -456,14 +456,14 @@ describe('marcarCheckIn', () => {
   it('asigna el equipo con if_not_exists para no pisar un equipo ya asignado', async () => {
     sendMock.mockResolvedValueOnce({})
 
-    await marcarCheckIn('id-1', 'Daniel')
+    await marcarCheckIn('id-1', 'Leal')
 
     const llamada = sendMock.mock.calls.find(([cmd]) => cmd.constructor.name === 'UpdateCommand')
     const input = llamada![0].input as { UpdateExpression: string; ExpressionAttributeValues: Record<string, unknown> }
     expect(input.UpdateExpression).toBe(
       'SET checkIn = :verdadero, checkInTimestamp = if_not_exists(checkInTimestamp, :fecha), equipoColor = if_not_exists(equipoColor, :color)'
     )
-    expect(input.ExpressionAttributeValues[':color']).toBe('Daniel')
+    expect(input.ExpressionAttributeValues[':color']).toBe('Leal')
   })
 })
 
@@ -486,21 +486,21 @@ describe('contarPorEquipo', () => {
   })
 
   it('suma páginas cuando hay clave de continuación', async () => {
-    const claveInicio = { equipoColor: 'Daniel', nombre: 'Ana' }
+    const claveInicio = { equipoColor: 'Leal', nombre: 'Ana' }
     sendMock
       .mockResolvedValueOnce({ Count: 5, LastEvaluatedKey: claveInicio })
       .mockResolvedValueOnce({ Count: 2 })
       .mockResolvedValueOnce({ Count: 0 })
 
-    const conteos = await contarPorEquipo(['Daniel', 'Rut'])
+    const conteos = await contarPorEquipo(['Leal', 'Manso'])
 
-    expect(conteos['Daniel']).toBe(7)
-    expect(conteos['Rut']).toBe(0)
+    expect(conteos['Leal']).toBe(7)
+    expect(conteos['Manso']).toBe(0)
   })
 })
 
 describe('asignarEquipoColorManual', () => {
-  const conEquipo = { ...participanteBase, equipoColor: 'Daniel', checkIn: true }
+  const conEquipo = { ...participanteBase, equipoColor: 'Leal', checkIn: true }
 
   beforeEach(() => {
     sendMock.mockReset()
@@ -511,7 +511,7 @@ describe('asignarEquipoColorManual', () => {
       .mockResolvedValueOnce({})
       .mockResolvedValueOnce({ Item: conEquipo })
 
-    const resultado = await asignarEquipoColorManual('id-1', 'Daniel')
+    const resultado = await asignarEquipoColorManual('id-1', 'Leal')
 
     expect(resultado).toEqual(conEquipo)
     const llamadaUpdate = sendMock.mock.calls.find(([cmd]) => cmd.constructor.name === 'UpdateCommand')
@@ -524,7 +524,7 @@ describe('asignarEquipoColorManual', () => {
     expect(input.UpdateExpression).toBe(
       'SET equipoColor = :color, fechaAsignacionEquipo = :fecha, checkInTimestamp = if_not_exists(checkInTimestamp, :fecha)'
     )
-    expect(input.ExpressionAttributeValues[':color']).toBe('Daniel')
+    expect(input.ExpressionAttributeValues[':color']).toBe('Leal')
     expect(typeof input.ExpressionAttributeValues[':fecha']).toBe('string')
   })
 })
